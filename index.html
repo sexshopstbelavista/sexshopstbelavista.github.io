@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sexshop</title>
+  <meta name="description" content="Boutique sensual — produtos selecionados, embalagem discreta e pedido pelo WhatsApp.">
+  <meta name="theme-color" content="#0c0809">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23c8102e'/></svg>">
+  <link rel="preconnect" href="https://vztgmyxbukvaivilnqtm.supabase.co">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="#" class="marca" id="marca">Sexshop</a>
+      <button class="btn-icone" id="btn-carrinho-topo" aria-label="Abrir carrinho">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V6a5 5 0 0 1 10 0v1h3l-1 14H5L4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1zM6.1 9l.8 10h10.2l.8-10H6.1z"/></svg>
+        <span class="badge-topo" id="badge-topo" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <p class="sobrelinha">Boutique sensual</p>
+      <h1>Prazer com <em>elegância</em></h1>
+      <p class="hero-texto">Produtos selecionados, embalagem 100% discreta e atendimento personalizado pelo WhatsApp.</p>
+      <ul class="selos">
+        <li><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/></svg>Embalagem discreta</li>
+        <li><svg viewBox="0 0 24 24"><path d="M3 6h11v9h2.6l1.4-4H21l1 2v4h-2a2.5 2.5 0 0 1-5 0H9a2.5 2.5 0 0 1-5 0H3V6z"/></svg><span id="selo-entrega">Entrega local</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Pedido pelo WhatsApp</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="barra">
+    <div class="container linha-busca">
+      <div class="busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.39A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
+        <input id="busca" type="search" placeholder="O que você procura?" autocomplete="off">
+      </div>
+      <label class="ordenar">
+        <span class="sr">Ordenar</span>
+        <select id="ordenar">
+          <option value="">Relevância</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="az">A a Z</option>
+        </select>
+      </label>
+    </div>
+    <nav id="categorias" class="categorias container" aria-label="Categorias"></nav>
+  </div>
+
+  <main id="catalogo" class="catalogo container" aria-busy="true"></main>
+  <div id="estado" class="vazio" hidden></div>
+
+  <footer class="rodape">
+    <div class="container">
+      <p class="marca-rodape" id="marca-rodape">Sexshop</p>
+      <p id="rodape-links" class="rodape-links"></p>
+      <p>Venda proibida para menores de 18 anos.</p>
+      <p class="pequeno">© <span id="ano"></span> · Todos os direitos reservados</p>
+    </div>
+  </footer>
+
+  <a id="btn-whats" class="btn-whats" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2zm5.8 14.06c-.25.69-1.44 1.32-1.99 1.37-.5.05-1.13.07-1.83-.11a16.7 16.7 0 0 1-1.65-.61c-2.9-1.25-4.8-4.17-4.94-4.36-.15-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.3.58-.37.78-.37h.56c.18 0 .42-.07.66.5.25.6.84 2.04.91 2.19.08.15.12.32.03.52-.1.2-.15.32-.3.49-.14.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.35.08.12.08.71-.17 1.4z"/></svg>
+  </a>
+
+  <button id="btn-carrinho" class="btn-carrinho" hidden>
+    <span class="badge" id="qtd-carrinho">0</span>
+    <span>Ver carrinho</span>
+    <strong id="total-flutuante">R$ 0,00</strong>
+  </button>
+
+  <!-- Verificação de idade -->
+  <dialog id="dlg-idade" class="dlg dlg-idade">
+    <div class="dlg-corpo">
+      <p class="sobrelinha">Conteúdo adulto</p>
+      <h2>Você tem 18 anos ou mais?</h2>
+      <p class="muted">Este site contém produtos destinados exclusivamente a maiores de idade.</p>
+      <div class="idade-botoes">
+        <button id="idade-sim" class="btn-primario">Sim, tenho 18 anos ou mais</button>
+        <button id="idade-nao" class="btn-secundario">Não, sair</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Detalhe do produto -->
+  <dialog id="dlg-produto" class="dlg">
+    <button class="fechar" data-fechar aria-label="Fechar">×</button>
+    <div class="dlg-rolagem">
+      <div class="galeria">
+        <div id="galeria-trilho" class="galeria-trilho"></div>
+        <div id="galeria-pontos" class="galeria-pontos"></div>
+      </div>
+      <div class="dlg-corpo">
+        <p class="sobrelinha" id="p-categoria"></p>
+        <h2 id="p-titulo"></h2>
+        <p id="p-preco" class="preco-grande"></p>
+        <p id="p-descricao" class="descricao"></p>
+        <div id="p-variantes"></div>
+        <label class="campo" id="p-obs-campo">Observação
+          <textarea id="p-obs" rows="2" placeholder="Ex.: cor, tamanho, sabor..."></textarea>
+        </label>
+      </div>
+    </div>
+    <div class="dlg-rodape">
+      <div class="qtd" id="p-qtd-caixa">
+        <button id="p-menos" aria-label="Diminuir">−</button>
+        <span id="p-qtd">1</span>
+        <button id="p-mais" aria-label="Aumentar">+</button>
+      </div>
+      <button id="p-adicionar" class="btn-primario">Adicionar <span id="p-total"></span></button>
+    </div>
+  </dialog>
+
+  <!-- Carrinho / checkout -->
+  <dialog id="dlg-carrinho" class="dlg">
+    <button class="fechar" data-fechar aria-label="Fechar">×</button>
+    <div class="dlg-rolagem">
+      <div class="dlg-corpo">
+        <h2>Seu carrinho</h2>
+        <ul id="itens" class="itens"></ul>
+
+        <form id="form-pedido" class="form-pedido">
+          <h3>Seus dados</h3>
+          <label class="campo">Nome<input name="nome" required autocomplete="name"></label>
+          <label class="campo">Telefone<input name="telefone" type="tel" autocomplete="tel"></label>
+
+          <h3>Como quer receber?</h3>
+          <div class="opcoes" id="opcoes-entrega"></div>
+          <div id="campos-endereco">
+            <label class="campo">Endereço<input name="endereco" autocomplete="street-address"></label>
+            <div class="duas">
+              <label class="campo">Número<input name="numero" inputmode="numeric"></label>
+              <label class="campo">Bairro<input name="bairro"></label>
+            </div>
+            <label class="campo">Complemento / referência<input name="complemento"></label>
+          </div>
+
+          <h3>Pagamento</h3>
+          <div class="opcoes" id="opcoes-pagamento"></div>
+          <p class="muted pequeno" id="info-pix" hidden></p>
+
+          <div class="resumo">
+            <p><span>Subtotal</span><span id="subtotal"></span></p>
+            <p id="linha-entrega"><span>Entrega</span><span id="valor-entrega"></span></p>
+            <p class="resumo-total"><span>Total</span><strong id="total"></strong></p>
+          </div>
+
+          <button type="submit" class="btn-primario largo">Enviar pedido pelo WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
