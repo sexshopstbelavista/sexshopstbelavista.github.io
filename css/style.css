@@ -203,14 +203,6 @@ svg { fill: currentColor; }
 .btn-secundario:hover { border-color: var(--vermelho); }
 .vazio .btn-secundario { margin-top: 16px; }
 
-/* Carregando */
-.esqueleto { pointer-events: none; }
-.esqueleto .foto, .esq { background: linear-gradient(90deg, var(--superficie-2) 25%, #2a1d21 50%, var(--superficie-2) 75%) 0 0 / 200% 100%; animation: brilho 1.3s linear infinite; }
-.esq { display: block; height: 12px; border-radius: 6px; }
-.esq.curto { width: 45%; height: 16px; }
-.esq-titulo { width: 160px; height: 24px; }
-@keyframes brilho { to { background-position: -200% 0; } }
-
 /* ===== Verificação de idade ===== */
 .dlg-idade { width: min(440px, calc(100% - 32px)); margin: auto; border-radius: 20px; text-align: center; border: 1px solid var(--borda); border-bottom: 1px solid var(--borda); }
 .dlg-idade::backdrop { background: rgba(12, 8, 9, .97); }

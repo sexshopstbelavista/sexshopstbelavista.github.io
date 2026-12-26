@@ -1,4 +1,4 @@
-(async function () {
+(function () {
   'use strict';
   const $ = (s) => document.querySelector(s);
   const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -23,55 +23,32 @@
   $('#idade-sim').onclick = () => { localStorage.setItem('maior18', 'sim'); dlgIdade.close(); };
   $('#idade-nao').onclick = () => { location.href = 'https://www.google.com'; };
 
-  // ---------- Carregamento ----------
+  // ---------- Dados (js/dados.js) ----------
   const catalogo = $('#catalogo');
-  catalogo.innerHTML = `<div class="secao"><div class="secao-topo"><span class="esq esq-titulo"></span></div><div class="grade">${'<div class="card esqueleto"><div class="foto"></div><div class="info"><span class="esq"></span><span class="esq curto"></span></div></div>'.repeat(8)}</div></div>`;
-
-  const { url, chave } = window.SUPABASE;
-  async function api(caminho) {
-    const r = await fetch(`${url}/rest/v1/${caminho}`, { headers: { apikey: chave } });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-  }
-
-  let cfg, cats, prods;
-  try {
-    [[cfg], cats, prods] = await Promise.all([
-      api('config?select=*&id=eq.1'),
-      api('categorias?select=id,nome&order=ordem.asc,nome.asc'),
-      api('produtos?select=id,titulo,descricao,preco,preco_anterior,categoria_id,imagens,variantes,esgotado,destaque&order=ordem.asc,created_at.desc')
-    ]);
-  } catch (e) {
-    console.error(e);
-    catalogo.innerHTML = '';
-    catalogo.removeAttribute('aria-busy');
-    const est = $('#estado');
-    est.innerHTML = 'Não foi possível carregar os produtos.<br><button class="btn-secundario" onclick="location.reload()">Tentar de novo</button>';
-    est.hidden = false;
-    return;
-  }
   catalogo.removeAttribute('aria-busy');
+  const D = window.DADOS || { loja: {}, categorias: [], produtos: [] };
+  const cfg = D.loja || {};
 
   const loja = {
-    nome: cfg?.nome || 'Sexshop',
-    cidade: cfg?.cidade || '',
-    whatsApp: cfg?.whatsapp || '',
-    instagram: cfg?.instagram || '',
-    pix: { chave: cfg?.pix_chave || '', nome: cfg?.pix_nome || '' },
-    entrega: cfg?.entrega !== false,
-    retirada: cfg?.retirada !== false,
-    taxaEntrega: Number(cfg?.taxa_entrega || 0),
-    freteTexto: cfg?.frete_texto || '',
-    pagamentos: cfg?.pagamentos?.length ? cfg.pagamentos : ['Pix']
+    nome: cfg.nome || 'Sexshop',
+    cidade: cfg.cidade || '',
+    whatsApp: cfg.whatsApp || '',
+    instagram: cfg.instagram || '',
+    pix: { chave: cfg.pix?.chave || '', nome: cfg.pix?.nome || '' },
+    entrega: cfg.entrega !== false,
+    retirada: cfg.retirada !== false,
+    taxaEntrega: Number(cfg.taxaEntrega || 0),
+    freteTexto: cfg.freteTexto || '',
+    pagamentos: cfg.pagamentos?.length ? cfg.pagamentos : ['Pix']
   };
-  const categorias = cats;
-  const produtos = prods.map((p) => ({
-    id: p.id,
-    titulo: p.titulo,
+  const categorias = D.categorias || [];
+  const produtos = (D.produtos || []).map((p, i) => ({
+    id: String(p.id || 'p' + i),
+    titulo: p.titulo || '',
     descricao: p.descricao || '',
-    preco: Number(p.preco),
-    precoAnterior: Number(p.preco_anterior || 0),
-    categoriaId: p.categoria_id,
+    preco: Number(p.preco) || 0,
+    precoAnterior: Number(p.precoAnterior || 0),
+    categoriaId: p.categoria,
     imagens: p.imagens || [],
     variantes: Array.isArray(p.variantes) ? p.variantes : [],
     esgotado: !!p.esgotado,
